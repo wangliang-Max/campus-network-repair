@@ -236,7 +236,6 @@ powershell -ExecutionPolicy Bypass -File scripts/smoke-test.ps1
 | [docs/contribution-table.md](docs/contribution-table.md) | 分工与提交记录 |
 | [docs/ai-usage-statement.md](docs/ai-usage-statement.md) | AI 工具使用说明 |
 | [docs/defense-outline.md](docs/defense-outline.md) | 答辩提纲与常见问题 |
-| [docs/defense/](docs/defense/README.md) | 三课答辩题库 108 题参考答案（JavaWeb / MVVM / Docker） |
 | [docs/api-doc/openapi.json](docs/api-doc/openapi.json) | 导出的 OpenAPI 3 文档 |
 | [docs/screenshots/frontend/](docs/screenshots/frontend/) | 前端页面截图 |
 | [docs/runbook.md](docs/runbook.md) | Docker / Kubernetes 部署、发布回滚、HPA 与排查 |
