@@ -244,6 +244,7 @@ powershell -ExecutionPolicy Bypass -File scripts/smoke-test.ps1
 | [docs/report/T05-课程设计报告-王亮.docx](docs/report/T05-课程设计报告-王亮.docx) | 课程设计报告（Word） |
 | [docs/report/T05-课程设计报告-王亮.pdf](docs/report/T05-课程设计报告-王亮.pdf) | 课程设计报告（PDF） |
 | [docs/report/T05-答辩PPT.pptx](docs/report/T05-答辩PPT.pptx) | 答辩 PPT（15 页，覆盖前端与 Docker） |
+| [docs/video/T05-演示视频-王亮.mp4](docs/video/T05-演示视频-王亮.mp4) | 94 秒演示视频（解说版，完整业务流 + 部署验证） |
 
 ## 数据说明
 
