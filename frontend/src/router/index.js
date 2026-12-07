@@ -77,6 +77,18 @@ const router = createRouter({
   scrollBehavior: () => ({ top: 0 }),
 })
 
+router.onError((error) => {
+  const message = String(error?.message || error)
+  if (!/dynamically imported module|Importing a module script failed|Loading chunk/i.test(message)) {
+    return
+  }
+  const lastReload = Number(sessionStorage.getItem('cnr_chunk_reload_at') || 0)
+  if (Date.now() - lastReload > 10000) {
+    sessionStorage.setItem('cnr_chunk_reload_at', String(Date.now()))
+    window.location.reload()
+  }
+})
+
 router.beforeEach(async (to) => {
   document.title = to.meta.title ? `${to.meta.title} · 校园报修平台` : '校园报修平台'
   if (to.meta.public) {

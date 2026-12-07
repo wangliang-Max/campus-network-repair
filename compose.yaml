@@ -55,7 +55,7 @@ services:
   frontend:
     build:
       context: ./frontend
-    image: g18-web:v1.1
+    image: g18-web:v1.2
     container_name: g18-frontend
     environment:
       BACKEND_HOST: backend

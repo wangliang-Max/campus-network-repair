@@ -1,0 +1,16 @@
+采集时间：2026-12-07 15:00
+前端镜像：g18-web:v1.2
+
+旧页面引用的分包（新镜像已删除）：
+GET /assets/OrderCreateView-Uy7_TCgZ.js -> HTTP 404
+
+新页面分包：
+GET /assets/OrderCreateView-DrSuJpEM.js -> HTTP 200
+
+缓存策略：
+GET / -> Cache-Control: no-store, no-cache, must-revalidate
+GET /assets/index-DHHEKR_7.js -> Cache-Control: public, max-age=31536000, immutable
+
+浏览器实测（Edge headless，admin / 123456）：
+登录后 /dashboard -> 点击“新建报修” -> /orders/create
+页面出现“故障设备 / 优先级 / 故障描述 / 提交报修”，控制台无报错。

@@ -113,7 +113,7 @@ kubectl rollout status deployment/g18-backend
 # 镜像
 docker build -t g18-api:v1 ./backend
 cd frontend && npm ci && npm run build && cd ..
-docker build -t g18-web:v1.1 ./frontend
+docker build -t g18-web:v1.2 ./frontend
 
 # Compose
 cp .env.example .env
@@ -160,6 +160,8 @@ Docker Desktop Kubernetes v1.36.1（kind 模式）、kubectl v1.36.1。
 - 本机镜像与 Docker Desktop Kubernetes 共享镜像库，无需 `kind load docker-image`。
 - `k8s/07-ingress.yaml` 增加 `localhost` 规则，保留原 `g18.course.local` 规则。
 - 初始化 SQL 增加 `SET NAMES utf8mb4` 并重新导入，修复中文二次编码；前端镜像升级为
-  `g18-web:v1.1`，个人中心进入时强制刷新 `/api/auth/me`。
+  `g18-web:v1.2`，个人中心进入时强制刷新 `/api/auth/me`。
+- Nginx 对 `index.html` 禁用缓存、对 `/assets/` 缺失文件返回 404，避免旧页面加载已删除的
+  分包时静默失败；路由增加分包加载失败自动刷新。
 
 证据：`evidence/windows-local/`。

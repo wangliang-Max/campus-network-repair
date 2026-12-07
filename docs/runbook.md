@@ -1,7 +1,7 @@
 # 部署与运维手册
 
 组号：Docker G18
-命名：Namespace `enterprise-g18`，Ingress Host `g18.course.local`，镜像 `g18-api:v1` / `g18-web:v1.1`，服务 `g18-frontend` / `g18-backend` / `g18-mysql`。
+命名：Namespace `enterprise-g18`，Ingress Host `g18.course.local`，镜像 `g18-api:v1` / `g18-web:v1.2`，服务 `g18-frontend` / `g18-backend` / `g18-mysql`。
 
 ## 1. 环境
 
@@ -14,7 +14,7 @@
 ```bash
 docker build -t g18-api:v1 ./backend
 cd frontend && npm ci && npm run build && cd ..
-docker build -t g18-web:v1.1 ./frontend
+docker build -t g18-web:v1.2 ./frontend
 docker images | grep g18
 ```
 
@@ -52,14 +52,14 @@ Minikube：
 ```bash
 eval $(minikube docker-env)
 docker build -t g18-api:v1 ./backend
-docker build -t g18-web:v1.1 ./frontend
+docker build -t g18-web:v1.2 ./frontend
 ```
 
 kind：
 
 ```bash
 kind load docker-image g18-api:v1
-kind load docker-image g18-web:v1.1
+kind load docker-image g18-web:v1.2
 ```
 
 ### 4.2 启用插件
@@ -116,7 +116,7 @@ powershell -ExecutionPolicy Bypass -File scripts/start-local-k8s.ps1
 
 - Docker Desktop 的 NodePort 不会映射到 Windows 本机，因此这里使用 `kubectl port-forward`；
   转发进程随终端/脚本退出而结束，重启后重新执行脚本即可。
-- 本机 `docker build` 生成的 `g18-api:v1`、`g18-web:v1.1` 可被 Docker Desktop Kubernetes 直接使用，无需 `kind load`。
+- 本机 `docker build` 生成的 `g18-api:v1`、`g18-web:v1.2` 可被 Docker Desktop Kubernetes 直接使用，无需 `kind load`。
 - MySQL 数据落在 kind 节点的 `hostPath: /data/g18/mysql`，重置 Kubernetes 集群会丢失；
   需要保留时先 `kubectl exec` 导出 SQL。
 
