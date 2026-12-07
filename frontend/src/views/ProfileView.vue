@@ -1,5 +1,5 @@
 <script setup>
-import { reactive, ref } from 'vue'
+import { onMounted, reactive, ref } from 'vue'
 import { ElMessage } from 'element-plus'
 import PageHeader from '@/components/PageHeader.vue'
 import { useUserStore } from '@/stores/user'
@@ -10,6 +10,11 @@ const user = useUserStore()
 const formRef = ref()
 const saving = ref(false)
 const form = reactive({ oldPassword: '', newPassword: '', confirmPassword: '' })
+
+onMounted(() => {
+  // Refresh from /auth/me so stale cached profile data is replaced.
+  user.fetchProfile().catch(() => {})
+})
 
 const rules = {
   oldPassword: [{ required: true, message: '请输入原密码', trigger: 'blur' }],

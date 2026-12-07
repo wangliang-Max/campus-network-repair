@@ -14,6 +14,7 @@ Docker Desktop Kubernetes v1.36.1（kind）、kubectl v1.36.1。
 | `05-addons.txt` | ingress-nginx 与 metrics-server 状态 |
 | `06-hpa-scale.txt` | CPU 压测下 HPA 从 2 扩到 4 的过程 |
 | `07-smoke-test.txt` | 经 Ingress 执行的 23 项端到端冒烟测试，全部 PASS |
+| `08-charset-fix.txt` | 中文乱码修复后的 `/auth/me`、设备列表与数据库十六进制 |
 
 结论：
 
@@ -21,3 +22,4 @@ Docker Desktop Kubernetes v1.36.1（kind）、kubectl v1.36.1。
 - K8s 中 5 个业务 Pod 全部 Ready，PVC 已绑定，HPA 能读取指标并扩容到 4 副本。
 - 本机访问入口：Compose <http://localhost:8081>，Kubernetes <http://localhost>。
 - 冒烟测试会创建一条已关闭的测试报修单，属于预期数据。
+- 中文乱码已修复：`SET NAMES utf8mb4` 重新导入，前端 `g18-web:v1.1` 在个人中心进入时刷新资料。

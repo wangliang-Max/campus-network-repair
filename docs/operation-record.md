@@ -113,7 +113,7 @@ kubectl rollout status deployment/g18-backend
 # 镜像
 docker build -t g18-api:v1 ./backend
 cd frontend && npm ci && npm run build && cd ..
-docker build -t g18-web:v1 ./frontend
+docker build -t g18-web:v1.1 ./frontend
 
 # Compose
 cp .env.example .env
@@ -159,5 +159,7 @@ Docker Desktop Kubernetes v1.36.1（kind 模式）、kubectl v1.36.1。
   `kubectl port-forward` 暴露，一键脚本为 `scripts/start-local-k8s.ps1`。
 - 本机镜像与 Docker Desktop Kubernetes 共享镜像库，无需 `kind load docker-image`。
 - `k8s/07-ingress.yaml` 增加 `localhost` 规则，保留原 `g18.course.local` 规则。
+- 初始化 SQL 增加 `SET NAMES utf8mb4` 并重新导入，修复中文二次编码；前端镜像升级为
+  `g18-web:v1.1`，个人中心进入时强制刷新 `/api/auth/me`。
 
 证据：`evidence/windows-local/`。

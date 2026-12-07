@@ -1,0 +1,4 @@
+采集时间：2026-12-07 14:52:01
+/api/auth/me -> {"code":200,"message":"成功","data":{"id":1,"username":"admin","realName":"王磊","phone":"13900000001","roleCode":"ADMIN","roleName":"系统管理员","enabled":true,"createdAt":"2026-09-15T09:00:00"}}
+/api/devices -> {"code":200,"message":"成功","data":{"records":[{"id":6,"deviceCode":"DEV-006","deviceName":"核心交换机","roomName":"图书馆机房","status":"FAULT","statusLabel":"故障","remark":"图书馆核心交换机","createdAt":"2026-09-28T09:30:00"}],"total":12,"page":1,"size":1,"pages":12}}
+DB hex(admin.real_name) -> E78E8BE7A38A

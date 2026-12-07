@@ -262,7 +262,7 @@ docker compose ps
 # 镜像
 docker build -t g18-api:v1 ./backend
 cd frontend && npm ci && npm run build && cd ..
-docker build -t g18-web:v1 ./frontend
+docker build -t g18-web:v1.1 ./frontend
 
 # Kubernetes（先准备 Secret，再应用全部资源）
 cp k8s/02-secret.example.yaml /tmp/g18-secret.yaml
