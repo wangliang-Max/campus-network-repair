@@ -82,6 +82,8 @@ kubectl get pods,svc,pvc,hpa -n enterprise-g18
 ```
 
 `k8s/09-db-init-configmap.yaml` 内含 `schema.sql` 与 `seed.sql`，MySQL 首次启动会自动初始化。
+两个 SQL 文件开头都有 `SET NAMES utf8mb4;`，避免 MySQL 客户端按 latin1 读取导致中文二次编码。
+修改 SQL 后执行 `powershell -File scripts/build-db-init-configmap.ps1` 重新生成该 ConfigMap，再 `kubectl apply`。
 
 ### 4.4 访问
 

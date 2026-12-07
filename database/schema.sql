@@ -4,6 +4,8 @@
 -- 说明：在空库执行一次即可成功；先执行 schema.sql，再执行 seed.sql
 -- ============================================================
 
+SET NAMES utf8mb4;
+
 DROP DATABASE IF EXISTS campus_repair;
 CREATE DATABASE campus_repair DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE campus_repair;
