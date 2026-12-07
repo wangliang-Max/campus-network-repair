@@ -1,0 +1,26 @@
+Warning: v1 Endpoints is deprecated in v1.33+; use discovery.k8s.io/v1 EndpointSlice
+NAME                                READY   STATUS    RESTARTS   AGE     IP            NODE                    NOMINATED NODE   READINESS GATES
+pod/g18-backend-f784848b7-mbkdj     1/1     Running   0          6m58s   10.244.0.7    desktop-control-plane   <none>           <none>
+pod/g18-backend-f784848b7-rhdlm     1/1     Running   0          6m58s   10.244.0.8    desktop-control-plane   <none>           <none>
+pod/g18-frontend-74c58b9dc6-k4vzd   1/1     Running   0          6m57s   10.244.0.9    desktop-control-plane   <none>           <none>
+pod/g18-frontend-74c58b9dc6-mjqdf   1/1     Running   0          6m57s   10.244.0.10   desktop-control-plane   <none>           <none>
+pod/g18-mysql-d6f594cf8-bl4rd       1/1     Running   0          4m45s   10.244.0.15   desktop-control-plane   <none>           <none>
+
+NAME                   TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE     SELECTOR
+service/g18-backend    ClusterIP   10.96.178.192   <none>        8080/TCP   6m58s   app=g18-backend
+service/g18-frontend   ClusterIP   10.96.182.117   <none>        80/TCP     6m57s   app=g18-frontend
+service/g18-mysql      ClusterIP   10.96.158.185   <none>        3306/TCP   6m58s   app=g18-mysql
+
+NAME                     ENDPOINTS                         AGE
+endpoints/g18-backend    10.244.0.7:8080,10.244.0.8:8080   6m58s
+endpoints/g18-frontend   10.244.0.10:80,10.244.0.9:80      6m57s
+endpoints/g18-mysql      10.244.0.15:3306                  6m58s
+
+NAME                                  STATUS   VOLUME         CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE    VOLUMEMODE
+persistentvolumeclaim/g18-mysql-pvc   Bound    g18-mysql-pv   5Gi        RWO            manual         <unset>                 7m1s   Filesystem
+
+NAME                                                  REFERENCE                TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/g18-backend-hpa   Deployment/g18-backend   cpu: 3%/60%   2         4         2          6m57s
+
+NAME                                    CLASS   HOSTS                        ADDRESS   PORTS   AGE
+ingress.networking.k8s.io/g18-ingress   nginx   localhost,g18.course.local             80      6m57s

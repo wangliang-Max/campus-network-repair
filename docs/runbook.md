@@ -91,6 +91,33 @@ minikube ip
 curl -H "Host: g18.course.local" http://<minikube-ip>/
 ```
 
+### 4.5 Docker Desktop（Windows 本机）
+
+适用于 Windows 10/11 + Docker Desktop（WSL2 引擎）。仓库提供一键启动脚本：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/start-local-k8s.ps1
+```
+
+脚本会依次完成：
+
+1. 切换 kubectl 上下文到 `docker-desktop`，等待节点 Ready；
+2. 创建 Namespace、Secret、ConfigMap、PV/PVC 和 MySQL 初始化 ConfigMap；
+3. 部署 MySQL、Backend、Frontend、Ingress、HPA 并等待 rollout；
+4. 集群缺少 ingress-nginx / metrics-server 时自动安装（metrics-server 追加 `--kubelet-insecure-tls`）；
+5. 把 ingress-nginx-controller 的 80 端口转发到本机 `127.0.0.1:80`。
+
+完成后访问 <http://localhost/>。`g18.course.local` 规则仍然保留；要用该域名访问，
+需在 `C:\Windows\System32\drivers\etc\hosts` 加入 `127.0.0.1 g18.course.local`。
+
+注意：
+
+- Docker Desktop 的 NodePort 不会映射到 Windows 本机，因此这里使用 `kubectl port-forward`；
+  转发进程随终端/脚本退出而结束，重启后重新执行脚本即可。
+- 本机 `docker build` 生成的 `g18-api:v1`、`g18-web:v1` 可被 Docker Desktop Kubernetes 直接使用，无需 `kind load`。
+- MySQL 数据落在 kind 节点的 `hostPath: /data/g18/mysql`，重置 Kubernetes 集群会丢失；
+  需要保留时先 `kubectl exec` 导出 SQL。
+
 ## 5. 发布与回滚
 
 构建 v2 镜像后：

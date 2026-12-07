@@ -12,6 +12,7 @@
 | `05-release-rollback/` | v1→v2 发布、异常发布、`rollout undo`、手动 scale |
 | `06-hpa/` | `get hpa`、`describe hpa`、`top pods`、压测前后副本数 |
 | `07-incident/` | F3 镜像故障的 Pod 状态、Events、回滚与恢复验证 |
+| `windows-local/` | Windows + Docker Desktop 本机迁移：Compose、K8s、Ingress、HPA 验证 |
 
 采集时间与结论写在每个目录的 `README.md` 里，格式：
 

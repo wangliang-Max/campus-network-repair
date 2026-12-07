@@ -127,3 +127,37 @@ kubectl apply -f k8s/
 bash scripts/capture-evidence.sh
 bash scripts/incident-f3.sh
 ```
+
+## 8. Windows 本机 Docker Desktop 迁移
+
+采集时间：2026-12-07 13:00–13:20
+环境：Windows 11 + Docker Desktop 4.101.0（WSL2，Docker Engine 29.10.1）、
+Docker Desktop Kubernetes v1.36.1（kind 模式）、kubectl v1.36.1。
+
+虚拟机中的 Compose 与 Kubernetes 环境已完整迁移到本机，入口分别为：
+
+| 环境 | 地址 | 说明 |
+| --- | --- | --- |
+| Compose | <http://localhost:8081> | 前端暴露 8081，后端/MySQL 仅内网 |
+| Kubernetes | <http://localhost> | ingress-nginx + port-forward 80 端口 |
+
+| 检查项 | 结果 |
+| --- | --- |
+| Compose 三服务 | `g18-frontend` Up，`g18-backend`、`g18-mysql` healthy |
+| Compose 首页/登录 | `GET /` 200；`admin / 123456` 返回 `code=200`、`role=ADMIN` |
+| K8s 节点 | `desktop-control-plane` Ready，v1.36.1 |
+| K8s Pod | 2 个 backend、2 个 frontend、1 个 mysql，全部 1/1 Running |
+| PVC | `g18-mysql-pvc` Bound，5Gi，`manual` StorageClass |
+| Ingress | Host `localhost` 与 `g18.course.local`，`GET /` 200，`/api/health` UP |
+| MySQL 数据 | `campus_repair.repair_order` 17 行，`sys_user` 11 行 |
+| metrics-server | `v1beta1.metrics.k8s.io` Available=True |
+| HPA | 压测前 `cpu: 1%/60%`、2 副本；45s 时 `cpu: 225%/60%`、4 副本 |
+
+本机与虚拟机的差异：
+
+- Docker Desktop Kubernetes 的 NodePort 不映射到 Windows 主机，Ingress 通过
+  `kubectl port-forward` 暴露，一键脚本为 `scripts/start-local-k8s.ps1`。
+- 本机镜像与 Docker Desktop Kubernetes 共享镜像库，无需 `kind load docker-image`。
+- `k8s/07-ingress.yaml` 增加 `localhost` 规则，保留原 `g18.course.local` 规则。
+
+证据：`evidence/windows-local/`。

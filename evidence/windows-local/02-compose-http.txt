@@ -1,0 +1,4 @@
+采集时间：2026-12-07 13:12:18
+GET http://localhost:8081/ -> HTTP 200, length=400
+/api/auth/login admin -> code=200, role=ADMIN
+MySQL repair_order count: 17

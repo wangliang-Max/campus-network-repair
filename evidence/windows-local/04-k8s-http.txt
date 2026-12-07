@@ -1,0 +1,6 @@
+采集时间：2026-12-07 13:12:17
+GET http://localhost/ -> HTTP 200, length=400
+GET /assets/index-23rmzKfc.js -> HTTP 200, bytes=1140310
+/api/health -> {"code":200,"message":"成功","data":{"service":"campus-repair","status":"UP"}}
+/api/auth/login admin -> code=200, role=ADMIN, username=admin
+MySQL repair_order count: 17

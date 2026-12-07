@@ -1,0 +1,59 @@
+采集时间：2026-12-07 13:17:10 压测方式：在两个 backend Pod 内各执行 timeout 90 sh -c yes>/dev/null 
+=== before load ===
+NAME              REFERENCE                TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+g18-backend-hpa   Deployment/g18-backend   cpu: 1%/60%   2         4         2          11m
+NAME                          READY   STATUS    RESTARTS   AGE
+g18-backend-f784848b7-mbkdj   1/1     Running   0          11m
+g18-backend-f784848b7-rhdlm   1/1     Running   0          11m
+=== after 15s ===
+NAME              REFERENCE                TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+g18-backend-hpa   Deployment/g18-backend   cpu: 34%/60%   2         4         2          12m
+NAME                          READY   STATUS    RESTARTS   AGE
+g18-backend-f784848b7-mbkdj   1/1     Running   0          12m
+g18-backend-f784848b7-rhdlm   1/1     Running   0          12m
+=== after 30s ===
+NAME              REFERENCE                TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+g18-backend-hpa   Deployment/g18-backend   cpu: 119%/60%   2         4         2          12m
+NAME                          READY   STATUS    RESTARTS   AGE
+g18-backend-f784848b7-5tfd2   0/1     Running   0          10s
+g18-backend-f784848b7-68x6t   0/1     Running   0          10s
+g18-backend-f784848b7-mbkdj   1/1     Running   0          12m
+g18-backend-f784848b7-rhdlm   1/1     Running   0          12m
+=== after 45s ===
+NAME              REFERENCE                TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+g18-backend-hpa   Deployment/g18-backend   cpu: 225%/60%   2         4         4          12m
+NAME                          READY   STATUS    RESTARTS   AGE
+g18-backend-f784848b7-5tfd2   0/1     Running   0          25s
+g18-backend-f784848b7-68x6t   0/1     Running   0          25s
+g18-backend-f784848b7-mbkdj   1/1     Running   0          12m
+g18-backend-f784848b7-rhdlm   1/1     Running   0          12m
+=== after 60s ===
+NAME              REFERENCE                TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+g18-backend-hpa   Deployment/g18-backend   cpu: 250%/60%   2         4         4          12m
+NAME                          READY   STATUS    RESTARTS   AGE
+g18-backend-f784848b7-5tfd2   1/1     Running   0          40s
+g18-backend-f784848b7-68x6t   1/1     Running   0          40s
+g18-backend-f784848b7-mbkdj   1/1     Running   0          12m
+g18-backend-f784848b7-rhdlm   1/1     Running   0          12m
+=== after 75s ===
+NAME              REFERENCE                TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+g18-backend-hpa   Deployment/g18-backend   cpu: 250%/60%   2         4         4          13m
+NAME                          READY   STATUS    RESTARTS   AGE
+g18-backend-f784848b7-5tfd2   1/1     Running   0          56s
+g18-backend-f784848b7-68x6t   1/1     Running   0          56s
+g18-backend-f784848b7-mbkdj   1/1     Running   0          13m
+g18-backend-f784848b7-rhdlm   1/1     Running   0          13m
+=== after 90s ===
+NAME              REFERENCE                TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+g18-backend-hpa   Deployment/g18-backend   cpu: 125%/60%   2         4         4          13m
+NAME                          READY   STATUS    RESTARTS   AGE
+g18-backend-f784848b7-5tfd2   1/1     Running   0          71s
+g18-backend-f784848b7-68x6t   1/1     Running   0          71s
+g18-backend-f784848b7-mbkdj   1/1     Running   0          13m
+g18-backend-f784848b7-rhdlm   1/1     Running   0          13m
+=== final (scale down) 2026-12-07 13:25:22 ===
+NAME              REFERENCE                TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+g18-backend-hpa   Deployment/g18-backend   cpu: 1%/60%   2         4         2          20m
+NAME                          READY   STATUS    RESTARTS   AGE
+g18-backend-f784848b7-mbkdj   1/1     Running   0          20m
+g18-backend-f784848b7-rhdlm   1/1     Running   0          20m

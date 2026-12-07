@@ -1,0 +1,28 @@
+== auth ==
+[PASS] health -> HTTP 200 (expected 200)
+[PASS] no token -> 401 -> HTTP 401 (expected 401)
+[PASS] other user order -> 403 -> HTTP 403 (expected 403)
+[PASS] owner order -> 200 -> HTTP 200 (expected 200)
+== device ==
+[PASS] device page -> HTTP 200 (expected 200)
+[PASS] tech create device -> 403 -> HTTP 403 (expected 403)
+[PASS] admin create device -> HTTP 200 (expected 200)
+[PASS] admin update device -> HTTP 200 (expected 200)
+[PASS] delete device without orders -> HTTP 200 (expected 200)
+[PASS] delete device with orders -> 400 -> HTTP 400 (expected 400)
+== state machine ==
+[PASS] create order -> HTTP 200 (expected 200)
+[PASS] accept -> HTTP 200 (expected 200)
+[PASS] duplicate accept -> 400 -> HTTP 400 (expected 400)
+[PASS] start repair -> HTTP 200 (expected 200)
+[PASS] finish -> HTTP 200 (expected 200)
+[PASS] other user confirm -> 403 -> HTTP 403 (expected 403)
+[PASS] owner confirm PASS -> HTTP 200 (expected 200)
+[PASS] confirm again -> 400 -> HTTP 400 (expected 400)
+[PASS] order detail -> HTTP 200 (expected 200)
+== query and stats ==
+[PASS] page by status -> HTTP 200 (expected 200)
+[PASS] page by keyword -> HTTP 200 (expected 200)
+[PASS] stats as technician -> HTTP 200 (expected 200)
+[PASS] stats as reporter -> 403 -> HTTP 403 (expected 403)
+ALL PASSED

@@ -274,6 +274,17 @@ kubectl get pods,svc,pvc,hpa -n enterprise-g18
 详细步骤见 [docs/runbook.md](docs/runbook.md)；证据采集使用
 `scripts/capture-evidence.sh` 与 `scripts/incident-f3.sh`。
 
+### Windows 本机（Docker Desktop）
+
+已安装 Docker Desktop 时，可一键启动 Kubernetes 环境（含 ingress-nginx、metrics-server 和端口转发）：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/start-local-k8s.ps1
+```
+
+启动后访问 <http://localhost/>；Compose 环境仍为 <http://localhost:8081>。
+脚本细节与注意事项见 [docs/runbook.md](docs/runbook.md) 的 4.5 节。
+
 ## 版本管理
 
 - 按功能块提交，提交信息使用 `feat:` / `fix:` / `docs:` / `test:` 前缀

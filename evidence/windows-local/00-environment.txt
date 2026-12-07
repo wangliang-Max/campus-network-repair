@@ -1,0 +1,73 @@
+采集时间：2026-12-07 13:12:12
+主机：Windows + Docker Desktop 4.101.0 (WSL2 engine)
+
+Client: Docker Engine - Community
+ Version:           29.10.1
+ API version:       1.57
+ Go version:        go1.27.4
+ Git commit:        c48360f
+ Built:             Tue Nov 24 19:49:13 2026
+ OS/Arch:           windows/amd64
+ Context:           desktop-linux
+
+Server: Docker Desktop 4.101.0 (247714)
+ Engine:
+  Version:          29.10.1
+  API version:      1.57 (minimum version 1.40)
+  Go version:       go1.27.4
+  Git commit:       54cd494
+  Built:            Tue Nov 24 19:44:43 2026
+  OS/Arch:          linux/amd64
+  Experimental:     false
+ containerd:
+  Version:          v2.4.2
+  GitCommit:        b7a25261e029d68978bbf290df0a62fc819b3c51
+ runc:
+  Version:          1.5.3
+  GitCommit:        v1.5.3-0-g46365c62
+ docker-init:
+  Version:          0.19.0
+  GitCommit:        de40ad0
+
+Name                Value
+Status              running
+SessionID           bea7a5db-5e30-4e28-85b6-03aca6120b93
+
+Field               Value
+ID:                 a7da5b93
+State:              running
+Mode:               kind
+Node Count:         1
+Version:            1.36.1
+Started At:         2026-12-07 12:59:21.677 +0800 CST
+Progress Message:   Kubernetes is up and running
+Error:              None
+
+clientVersion:
+  buildDate: "2026-11-10T19:26:08Z"
+  compiler: gc
+  gitCommit: 756939600b9a7180fc2df6550a4585b638875e67
+  gitTreeState: clean
+  gitVersion: v1.36.1
+  goVersion: go1.27.4
+  major: "1"
+  minor: "36"
+  platform: windows/amd64
+kustomizeVersion: v5.8.1
+serverVersion:
+  buildDate: "2026-05-12T09:51:34Z"
+  compiler: gc
+  emulationMajor: "1"
+  emulationMinor: "36"
+  gitCommit: 756939600b9a7180fc2df6550a4585b638875e67
+  gitTreeState: clean
+  gitVersion: v1.36.1
+  goVersion: go1.26.2
+  major: "1"
+  minCompatibilityMajor: "1"
+  minCompatibilityMinor: "35"
+  minor: "36"
+  platform: linux/amd64
+
+NAME                    STATUS   ROLES           AGE   VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                       KERNEL-VERSION                             CONTAINER-RUNTIME
+desktop-control-plane   Ready    control-plane   11m   v1.36.1   172.19.0.2    <none>        Debian GNU/Linux 13 (trixie)   6.6.87.2-microsoft-standard-WSL2 (amd64)   containerd://2.3.1
