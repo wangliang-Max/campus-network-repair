@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wl.ledger.mapper.BillMapper">
+
+    <select id="selectVOByUser" resultType="com.wl.ledger.vo.BillVO">
+        SELECT b.id,
+               b.type,
+               b.category_id,
+               c.name AS category_name,
+               b.amount,
+               b.bill_date,
+               b.remark
+        FROM bill b
+        JOIN category c ON c.id = b.category_id
+        WHERE b.user_id = #{userId}
+          AND b.bill_date BETWEEN #{start} AND #{end}
+        <if test="type != null and type != ''">
+            AND b.type = #{type}
+        </if>
+        <if test="categoryId != null">
+            AND b.category_id = #{categoryId}
+        </if>
+        ORDER BY b.bill_date DESC, b.id DESC
+    </select>
+
+    <select id="sumByType" resultType="java.math.BigDecimal">
+        SELECT COALESCE(SUM(amount), 0)
+        FROM bill
+        WHERE user_id = #{userId}
+          AND type = #{type}
+          AND bill_date BETWEEN #{start} AND #{end}
+    </select>
+
+    <select id="sumExpenseByCategory" resultType="com.wl.ledger.vo.CategoryStatVO">
+        SELECT c.name AS name, SUM(b.amount) AS amount
+        FROM bill b
+        JOIN category c ON c.id = b.category_id
+        WHERE b.user_id = #{userId}
+          AND b.type = 'EXPENSE'
+          AND b.bill_date BETWEEN #{start} AND #{end}
+        GROUP BY c.id, c.name
+        ORDER BY amount DESC
+    </select>
+</mapper>

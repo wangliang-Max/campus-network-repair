@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>个人记账系统</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div id="authView" class="auth-page">
+    <div class="auth-card">
+      <div class="brand">
+        <span class="brand-mark">账</span>
+        <div>
+          <h1>个人记账系统</h1>
+          <p>记录每一笔收支，掌握每个月的生活节奏</p>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button id="loginTab" class="tab active" type="button">登录</button>
+        <button id="registerTab" class="tab" type="button">注册</button>
+      </div>
+
+      <form id="loginForm" class="form">
+        <label>用户名<input id="loginUsername" autocomplete="username" placeholder="请输入用户名" required></label>
+        <label>密码<input id="loginPassword" type="password" autocomplete="current-password" placeholder="请输入密码" required></label>
+        <button class="primary" type="submit">登录</button>
+        <p class="hint">演示账号：demo / 123456</p>
+      </form>
+
+      <form id="registerForm" class="form hidden">
+        <label>用户名<input id="regUsername" autocomplete="username" placeholder="3-20 位用户名" required></label>
+        <label>昵称<input id="regNickname" placeholder="选填，默认同用户名"></label>
+        <label>密码<input id="regPassword" type="password" autocomplete="new-password" placeholder="6-32 位密码" required></label>
+        <button class="primary" type="submit">注册并登录</button>
+      </form>
+
+      <p id="authMessage" class="message"></p>
+    </div>
+  </div>
+
+  <div id="appView" class="app hidden">
+    <header class="topbar">
+      <div class="brand small">
+        <span class="brand-mark">账</span>
+        <div><h2>个人记账系统</h2><p>按月查看收支与分类占比</p></div>
+      </div>
+      <div class="topbar-right">
+        <span id="hello" class="hello"></span>
+        <button id="logoutBtn" class="ghost" type="button">退出登录</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="toolbar">
+        <label class="month-label">月份<input id="monthInput" type="month"></label>
+        <button id="addBtn" class="primary" type="button">＋ 记一笔</button>
+      </section>
+
+      <section class="cards">
+        <article class="card income"><span>本月收入</span><strong id="incomeValue">0.00</strong></article>
+        <article class="card expense"><span>本月支出</span><strong id="expenseValue">0.00</strong></article>
+        <article class="card balance"><span>本月结余</span><strong id="balanceValue">0.00</strong></article>
+      </section>
+
+      <section class="panel-grid">
+        <article class="panel">
+          <div class="panel-head"><h3>支出分类</h3><span id="categoryHint" class="muted"></span></div>
+          <div id="categoryBars" class="bars"></div>
+        </article>
+        <article class="panel">
+          <div class="panel-head"><h3>收支明细</h3><span id="billCount" class="muted"></span></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>日期</th><th>类型</th><th>分类</th><th>金额</th><th>备注</th><th>操作</th></tr></thead>
+              <tbody id="billRows"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <div id="billModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head"><h3 id="modalTitle">记一笔</h3><button id="closeModal" class="icon" type="button">×</button></div>
+      <form id="billForm" class="form compact">
+        <div class="row">
+          <label>类型<select id="billType"><option value="EXPENSE">支出</option><option value="INCOME">收入</option></select></label>
+          <label>分类<select id="billCategory"></select></label>
+        </div>
+        <div class="row">
+          <label>金额<input id="billAmount" type="number" min="0.01" step="0.01" placeholder="0.00" required></label>
+          <label>日期<input id="billDate" type="date" required></label>
+        </div>
+        <label>备注<input id="billRemark" maxlength="200" placeholder="选填，最多 200 字"></label>
+        <button class="primary" type="submit">保存</button>
+      </form>
+      <p id="billMessage" class="message"></p>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
