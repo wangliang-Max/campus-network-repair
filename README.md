@@ -241,10 +241,15 @@ powershell -ExecutionPolicy Bypass -File scripts/smoke-test.ps1
 | [docs/runbook.md](docs/runbook.md) | Docker / Kubernetes 部署、发布回滚、HPA 与排查 |
 | [docs/incident-record.md](docs/incident-record.md) | G18 F3 镜像故障工单 |
 | [docs/operation-record.md](docs/operation-record.md) | 镜像、Compose、K8s、HPA、发布回滚的实际运行记录 |
-| [docs/report/T05-课程设计报告.docx](docs/report/T05-课程设计报告.docx) | 课程设计报告（Word） |
-| [docs/report/T05-课程设计报告.pdf](docs/report/T05-课程设计报告.pdf) | 课程设计报告（PDF） |
-| [docs/report/T05-答辩PPT.pptx](docs/report/T05-答辩PPT.pptx) | 答辩 PPT（15 页，覆盖前端与 Docker） |
-| [docs/video/T05-演示视频.mp4](docs/video/T05-演示视频.mp4) | 94 秒演示视频（解说版，完整业务流 + 部署验证） |
+| [docs/report/T05-课程设计报告-JavaWeb.docx](docs/report/T05-课程设计报告-JavaWeb.docx) | JavaWeb 课程设计报告（Word） |
+| [docs/report/T05-课程设计报告-JavaWeb.pdf](docs/report/T05-课程设计报告-JavaWeb.pdf) | JavaWeb 课程设计报告（PDF） |
+| [docs/report/T05-答辩PPT-JavaWeb.pptx](docs/report/T05-答辩PPT-JavaWeb.pptx) | JavaWeb 答辩 PPT（12 页，后端为主） |
+| [docs/video/T05-演示视频-JavaWeb.mp4](docs/video/T05-演示视频-JavaWeb.mp4) | JavaWeb 5 分钟演示视频 |
+| [docs/report/T05-课程设计报告-Docker.docx](docs/report/T05-课程设计报告-Docker.docx) | Docker 课程设计报告（Word） |
+| [docs/report/T05-课程设计报告-Docker.pdf](docs/report/T05-课程设计报告-Docker.pdf) | Docker 课程设计报告（PDF） |
+| [docs/report/T05-答辩PPT-Docker.pptx](docs/report/T05-答辩PPT-Docker.pptx) | Docker 答辩 PPT（9 页，容器化专场） |
+| [docs/video/T05-演示视频-Docker.mp4](docs/video/T05-演示视频-Docker.mp4) | Docker 5 分钟演示视频 |
+| [docs/defense/](docs/defense/) | JavaWeb / Docker 2-3 分钟演讲稿 |
 | [personal-ledger/README.md](personal-ledger/README.md) | 个人项目：个人记账系统（含课程设计报告） |
 
 ## 数据说明
