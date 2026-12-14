@@ -1,15 +1,33 @@
-各位老师好，我是王亮，Docker 课程我在 G18 组，项目是 T05 校园网络与机房故障报修平台。
-我们组的故障类型是 F3，发布镜像故障。
+【第1页 封面 10秒】
+各位老师好，我的 Docker 项目是 T05 平台的容器化部署与运维，组号 G18，故障类型 F3。
 
-镜像方面，后端使用多阶段构建，构建阶段用 JDK 和 Maven，运行阶段只保留 JRE 和 Jar，并用非 root 用户运行。
-前端是 dist 加 Nginx。镜像使用明确版本标签，比如 g18-api:v1 和 g18-web:v1.2。
+【第2页 项目与课程任务 20秒】
+项目有前端、后端和 MySQL 三个单元。
+课程任务是构建镜像、Compose 编排、Kubernetes 部署，并完成 F3 镜像故障演练。
 
-Compose 里定义了前端、后端和 MySQL 三个服务，放在自定义网络里。
-只暴露前端 8081，后端和 MySQL 通过服务名内部访问，MySQL 使用具名卷保存数据。
+【第3页 镜像构建 25秒】
+后端用多阶段构建，构建阶段用 JDK 和 Maven，运行阶段只保留 JRE 和 Jar，非 root 运行。
+前端是 dist 加 Nginx。镜像标签用 v1 和 v1.2。
 
-Kubernetes 里使用 Namespace enterprise-g18，后端和前端各 2 个副本，MySQL 1 个副本，配置了 Service、Ingress、PVC 和健康检查。
-HPA 目标 CPU 60%，压测时副本从 2 扩到 4。
+【第4页 Docker Compose 25秒】
+Compose 定义前端、后端和 MySQL 三个服务，加入同一网络。
+只暴露前端 8081，后端和 MySQL 通过服务名内部访问，MySQL 用数据卷持久化。
 
-F3 演练中，我发布不存在的镜像 v9-not-exist，Pod 进入 ImagePullBackOff，旧 Pod 继续服务。
-确认后用 rollout undo 回到 v1，Pod 和 Endpoints 恢复。
-证据都在 evidence 目录。我的汇报到这里，谢谢各位老师。
+【第5页 Kubernetes 25秒】
+Kubernetes 使用 enterprise-g18 命名空间，后端和前端各 2 个副本，MySQL 1 个副本。
+配置 Service、Ingress、PVC 和健康检查。
+
+【第6页 HPA 20秒】
+HPA 目标 CPU 60%，后端 requests.cpu 是 200m。
+压测时副本从 2 扩到 4，停止压测后缩回 2。
+
+【第7页 发布、回滚与滚动更新 20秒】
+发布用 set image，rollout status 等待完成，history 看历史，undo 回滚；滚动更新配合 readiness 探针。
+
+【第8页 F3 故障演练 20秒】
+F3 发布不存在的镜像 v9-not-exist，Pod 进入 ImagePullBackOff，旧 Pod 继续服务。
+rollout undo 回到 v1 后 Endpoints 恢复。
+
+【第9页 总结 15秒】
+项目完成了镜像、Compose、Kubernetes、HPA 和 F3 回滚，证据在 evidence 目录。
+我的汇报到这里，谢谢各位老师。
