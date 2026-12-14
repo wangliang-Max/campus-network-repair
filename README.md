@@ -249,7 +249,6 @@ powershell -ExecutionPolicy Bypass -File scripts/smoke-test.ps1
 | [docs/report/T05-课程设计报告-Docker.pdf](docs/report/T05-课程设计报告-Docker.pdf) | Docker 课程设计报告（PDF） |
 | [docs/report/T05-答辩PPT-Docker.pptx](docs/report/T05-答辩PPT-Docker.pptx) | Docker 答辩 PPT（9 页，容器化专场） |
 | [docs/video/T05-演示视频-Docker.mp4](docs/video/T05-演示视频-Docker.mp4) | Docker 5 分钟演示视频 |
-| [docs/defense/](docs/defense/) | JavaWeb / Docker 2-3 分钟演讲稿 |
 | [personal-ledger/README.md](personal-ledger/README.md) | 个人项目：个人记账系统（含课程设计报告） |
 
 ## 数据说明
