@@ -243,7 +243,7 @@ powershell -ExecutionPolicy Bypass -File scripts/smoke-test.ps1
 | [docs/operation-record.md](docs/operation-record.md) | 镜像、Compose、K8s、HPA、发布回滚的实际运行记录 |
 | [docs/report/T05-课程设计报告-JavaWeb.docx](docs/report/T05-课程设计报告-JavaWeb.docx) | JavaWeb 课程设计报告（Word） |
 | [docs/report/T05-课程设计报告-JavaWeb.pdf](docs/report/T05-课程设计报告-JavaWeb.pdf) | JavaWeb 课程设计报告（PDF） |
-| [docs/report/T05-答辩PPT-JavaWeb.pptx](docs/report/T05-答辩PPT-JavaWeb.pptx) | JavaWeb 答辩 PPT（12 页，后端为主） |
+| [docs/report/T05-答辩PPT-JavaWeb-备注版.pptx](docs/report/T05-答辩PPT-JavaWeb-备注版.pptx) | JavaWeb 答辩 PPT（12 页，含逐页演讲提示词） |
 | [docs/video/T05-演示视频-JavaWeb.mp4](docs/video/T05-演示视频-JavaWeb.mp4) | JavaWeb 5 分钟演示视频 |
 | [docs/report/T05-课程设计报告-Docker.docx](docs/report/T05-课程设计报告-Docker.docx) | Docker 课程设计报告（Word） |
 | [docs/report/T05-课程设计报告-Docker.pdf](docs/report/T05-课程设计报告-Docker.pdf) | Docker 课程设计报告（PDF） |
